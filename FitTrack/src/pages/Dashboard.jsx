@@ -1,23 +1,28 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { getWorkouts } from "../services/workoutService";
+import { getNutrition } from "../services/nutritionService";
 
 function Dashboard() {
   const { user } = useAuth();
 
   const [workoutCount, setWorkoutCount] = useState(0);
+  const [nutritionCount, setNutritionCount] = useState(0);
 
   useEffect(() => {
-    const loadWorkoutCount = async () => {
+    const loadDashboardData = async () => {
       try {
         const workouts = await getWorkouts(user.id);
+        const nutritionEntries = await getNutrition(user.id);
+
         setWorkoutCount(workouts.length);
+        setNutritionCount(nutritionEntries.length);
       } catch (error) {
         console.error(error);
       }
     };
 
-    loadWorkoutCount();
+    loadDashboardData();
   }, [user.id]);
 
   return (
@@ -29,6 +34,11 @@ function Dashboard() {
       <p>
         You have logged <strong>{workoutCount}</strong>{" "}
         workout{workoutCount !== 1 ? "s" : ""}.
+      </p>
+      
+      <p>
+        You have logged <strong>{nutritionCount}</strong>{" "}
+        meal{nutritionCount !== 1 ? "s" : ""}.
       </p>
     </main>
   );
