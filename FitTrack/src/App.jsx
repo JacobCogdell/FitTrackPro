@@ -10,6 +10,8 @@ import Workouts from "./pages/Workouts";
 import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AddWorkout from "./pages/AddWorkout";
+import Nutrition from "./pages/Nutrition";
+import AddNutrition from "./pages/AddNutrition";
 
 function App() {
   return (
@@ -56,6 +58,24 @@ function App() {
           element={
             <ProtectedRoute>
               <AddWorkout />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/nutrition"
+          element={
+            <ProtectedRoute>
+              <Nutrition />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/nutrition/new"
+          element={
+            <ProtectedRoute>
+              <AddNutrition />
             </ProtectedRoute>
           }
         />
