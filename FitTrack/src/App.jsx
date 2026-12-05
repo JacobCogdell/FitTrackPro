@@ -12,6 +12,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AddWorkout from "./pages/AddWorkout";
 import Nutrition from "./pages/Nutrition";
 import AddNutrition from "./pages/AddNutrition";
+import Goals from "./pages/Goals";
 
 function App() {
   return (
@@ -76,6 +77,15 @@ function App() {
           element={
             <ProtectedRoute>
               <AddNutrition />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/goals"
+          element={
+            <ProtectedRoute>
+              <Goals />
             </ProtectedRoute>
           }
         />

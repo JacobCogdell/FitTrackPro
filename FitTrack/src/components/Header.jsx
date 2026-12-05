@@ -16,6 +16,7 @@ function Header() {
             <Link to="/workouts/new">Add Workout</Link>{" | "}
             <Link to="/nutrition">Nutrition</Link>{" | "}
             <Link to="/nutrition/new">Add Meal</Link>{" | "}
+            <Link to="/goals">Goals</Link>{" | "}
             <Link to="/profile">Profile</Link>{" | "}
             <button onClick={logout}>
               Logout
