@@ -20,7 +20,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/workouts", workoutRoutes);
 app.use("/api/nutrition", nutritionRoutes);
 app.use("/api/goals", goalRoutes);
-app.use("/api/weight", weightRoutes);
+app.use("/api/weights", weightRoutes);
 
 app.get("/", (req, res) => {
   res.send("FitTrack Pro API Running");
