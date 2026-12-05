@@ -13,6 +13,8 @@ import AddWorkout from "./pages/AddWorkout";
 import Nutrition from "./pages/Nutrition";
 import AddNutrition from "./pages/AddNutrition";
 import Goals from "./pages/Goals";
+import Weights from "./pages/Weights";
+import AddWeight from "./pages/AddWeight";
 
 function App() {
   return (
@@ -86,6 +88,24 @@ function App() {
           element={
             <ProtectedRoute>
               <Goals />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/weights"
+          element={
+            <ProtectedRoute>
+              <Weights />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/weights/new"
+          element={
+            <ProtectedRoute>
+              <AddWeight />
             </ProtectedRoute>
           }
         />
