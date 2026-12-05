@@ -6,6 +6,7 @@ import authRoutes from "./routes/authRoutes.js";
 import workoutRoutes from "./routes/workoutRoutes.js";
 import nutritionRoutes from "./routes/nutritionRoutes.js";
 import goalRoutes from "./routes/goalRoutes.js";
+import weightRoutes from "./routes/weightRoutes.js";
 
 dotenv.config();
 
@@ -19,6 +20,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/workouts", workoutRoutes);
 app.use("/api/nutrition", nutritionRoutes);
 app.use("/api/goals", goalRoutes);
+app.use("/api/weight", weightRoutes);
 
 app.get("/", (req, res) => {
   res.send("FitTrack Pro API Running");
