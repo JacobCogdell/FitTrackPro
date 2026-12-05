@@ -61,42 +61,36 @@ function Goals() {
       <h1>Fitness Goals</h1>
 
       <form onSubmit={handleSubmit}>
-        <label>
-          Workout Goal
-        </label>
+        <div>
+          <label>Workout Goal</label>
+          <input
+            type="number"
+            name="workoutGoal"
+            value={formData.workoutGoal}
+            onChange={handleChange}
+          />
+        </div>
 
-        <input
-          type="number"
-          name="workoutGoal"
-          min="0"
-          value={formData.workoutGoal}
-          onChange={handleChange}
-        />
+        <div>
+          <label>Meal Goal</label>
+          <input
+            type="number"
+            name="mealGoal"
+            value={formData.mealGoal}
+            onChange={handleChange}
+          />
+        </div>
 
-        <label>
-          Meal Goal
-        </label>
-
-        <input
-          type="number"
-          name="mealGoal"
-          min="0"
-          value={formData.mealGoal}
-          onChange={handleChange}
-        />
-
-        <label>
-          Calorie Goal
-        </label>
-
-        <input
-          type="number"
-          name="calorieGoal"
-          min="0"
-          value={formData.calorieGoal}
-          onChange={handleChange}
-        />
-
+        <div>
+          <label>Calorie Goal</label>
+          <input
+            type="number"
+            name="calorieGoal"
+            value={formData.calorieGoal}
+            onChange={handleChange}
+          />
+        </div>
+        
         <button type="submit">
           Save Goals
         </button>
