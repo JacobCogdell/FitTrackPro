@@ -17,7 +17,7 @@ The project follows a MERN-style architecture with a React frontend, Express bac
 - Passwords are hashed using bcryptjs before being stored
 - Authentication is implemented using JWT token generation and login validation
 - Authentication state is managed through React context
-- Access to application features require a logged in user
+- Access to application features requires a logged-in user
 - Logout functionality
 
 ## Workout Tracking
@@ -261,13 +261,18 @@ Current tests verify:
 - Registration page rendering
 - Workout history page rendering
 - Workout creation functionality
+- Nutrition page rendering
+- Weight entry page rendering
+- Goal management page rendering
+- Goal data loading
+- Service failure and error-handling scenarios
 
+The project also includes error-handling tests that verify application pages continue to function when backend service calls fail.
 ---
 
 # Continuous Integration
 
-This project uses GitHub Actions for automated validation.
-
+This project uses GitHub Actions for automated validation. The frontend is deployed through Vercel, the backend is deployed through Render, and application data is stored in MongoDB Atlas.
 The workflow automatically:
 
 1. Installs frontend dependencies
@@ -275,6 +280,9 @@ The workflow automatically:
 3. Builds the React application
 4. Installs backend dependencies
 5. Verifies the backend can be set up successfully
+6. On a merge, Render automatically deploys the latest backend code from GitHub.
+7. If a model is updated, the deployed application begins using the updated model after the backend is redeployed without requiring a separate database deployment process.
+
 
 One benefit I discovered while implementing the workflow was that it identified issues that were not being caught locally. For example, GitHub Actions exposed a case-sensitive file import problem and a user authentication edge case that required additional error handling.
 
