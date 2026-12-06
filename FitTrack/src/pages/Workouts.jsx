@@ -8,6 +8,8 @@ function Workouts() {
 
   useEffect(() => {
     const loadWorkouts = async () => {
+      if (!user?.id) return;
+
       try {
         const data = await getWorkouts(user.id);
         setWorkouts(data);
@@ -17,7 +19,7 @@ function Workouts() {
     };
 
     loadWorkouts();
-  }, []);
+  }, [user]);
 
   return (
     <main>

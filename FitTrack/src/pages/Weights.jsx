@@ -26,11 +26,11 @@ return (
     <h1>Weight History</h1>
 
     {weights.length > 0 && (
-      <Section>
+      <section>
         <h2>Weight Progress</h2>
 
         <WeightChart data={weights} />
-      </Section>
+      </section>
     )}
 
     {weights.length === 0 ? (
