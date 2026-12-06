@@ -37,10 +37,11 @@ function AddWeight() {
       <h1>Add Weight Entry</h1>
 
       <form onSubmit={handleSubmit}>
-        <label>Weight</label>
+        <label htmlFor="weight">Weight</label>
         <input
+          id="weight"
           type="number"
-          step="0.1"
+          step="1"
           min="0"
           name="weight"
           value={formData.weight}
@@ -48,15 +49,16 @@ function AddWeight() {
           required
         />
 
-        <label>Date</label>
+        <label htmlFor="weighInDate">Date</label>
         <input
+          id="weighInDate"
           type="date"
           name="weighInDate"
           value={formData.weighInDate}
           onChange={handleChange}
           required
         />
-
+        
         <button type="submit">
           Save Weight
         </button>
