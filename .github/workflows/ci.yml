@@ -11,7 +11,7 @@ on:
 
 jobs:
   frontend-tests:
-    name: Frontend Tests
+    name: Frontend Test and Build
     runs-on: ubuntu-latest
 
     defaults:
@@ -27,17 +27,17 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Dependencies
+      - name: Install Frontend Dependencies
         run: npm install
 
-      - name: Run Tests
+      - name: Run Frontend Tests
         run: npm test
 
-      - name: Build Application
+      - name: Build Frontend
         run: npm run build
 
   backend-validation:
-    name: Backend Validation
+    name: Backend Dependency Validation
     runs-on: ubuntu-latest
 
     defaults:
